@@ -20,6 +20,8 @@ import { HealthController } from './modules/health/health.controller';
 import { JwtAuthGuard } from './modules/auth/guards/jwt.guard';
 import { RolesGuard } from './modules/auth/guards/role.guard';
 import { AddressModule } from './modules/address/address.module';
+import { CategoryModule } from './modules/category/category.module';
+import { ProductModule } from './modules/product/product.module';
 
 @Module({
   imports: [
@@ -37,6 +39,8 @@ import { AddressModule } from './modules/address/address.module';
     TerminusModule,
     AuthModule,
     AddressModule,
+    CategoryModule,
+    ProductModule,
   ],
   providers: [
     {
