@@ -26,7 +26,7 @@ export class UserController {
 
   @ApiFindUserById()
   @Public()
-  @Post('/:id')
+  @Get('/:id')
   findUserById(@Param('id') id: string) {
     return this.userService.findUserById(id);
   }

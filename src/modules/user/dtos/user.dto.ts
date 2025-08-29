@@ -46,10 +46,6 @@ export class CreateUserDto {
   @IsEnum(USER_ROLE)
   @IsOptional()
   role?: USER_ROLE;
-
-  @IsOptional()
-  @MaxLength(500)
-  profileImage?: string;
 }
 
 export class UpdateUserDto extends PartialType(CreateUserDto) {}

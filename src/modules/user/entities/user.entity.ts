@@ -1,8 +1,16 @@
 import { BaseEntity } from 'src/common/entities/base.entity';
-import { BeforeInsert, BeforeUpdate, Column, Entity, OneToMany } from 'typeorm';
+import {
+  BeforeInsert,
+  BeforeUpdate,
+  Column,
+  Entity,
+  OneToMany,
+  OneToOne,
+} from 'typeorm';
 import * as bcrypt from 'bcryptjs';
 import { USER_ROLE } from 'src/modules/auth/enum/role.enum';
 import { Address } from 'src/modules/address/entity/address.entity';
+import { UserProfile } from './user-profile.entity';
 
 @Entity()
 export class User extends BaseEntity {
@@ -24,11 +32,11 @@ export class User extends BaseEntity {
   @Column({ type: 'enum', enum: USER_ROLE, default: USER_ROLE.USER })
   role: USER_ROLE;
 
-  @Column({ nullable: true, length: 500 })
-  profileImage?: string;
-
   @OneToMany(() => Address, (address) => address.user)
   addresses: Address[];
+
+  @OneToOne(() => UserProfile, (profile) => profile.user, { cascade: true })
+  profile: UserProfile;
 
   @BeforeInsert()
   @BeforeUpdate()
