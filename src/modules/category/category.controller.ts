@@ -27,6 +27,7 @@ import {
   ApiUpdateCategory,
   ApiUploadCategoryImage,
 } from './swagger/category.swagger';
+import { Public } from 'src/common/decorators/public.decorator';
 
 @ApiBearerAuth()
 @ApiTags('Categories')
@@ -42,12 +43,14 @@ export class CategoryController {
   }
 
   @ApiGetAllCategories()
+  @Public()
   @Get()
   findAll() {
     return this.categoryService.findAll();
   }
 
   @ApiGetCategory()
+  @Public()
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.categoryService.findOne(id);
@@ -71,12 +74,14 @@ export class CategoryController {
   }
 
   @ApiGetSubcategories()
+  @Public()
   @Get(':id/subcategories')
   findSubcategories(@Param('id') id: string) {
     return this.categoryService.findSubcategories(id);
   }
 
   @ApiGetRootCategories()
+  @Public()
   @Get('root/all')
   findRootCategories() {
     return this.categoryService.findRootCategories();
