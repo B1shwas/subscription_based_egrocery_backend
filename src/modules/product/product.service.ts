@@ -33,7 +33,6 @@ export class ProductService {
         (discountAmount / createProductDto.price) * 100,
       );
     }
-
     // Create the product
     const product = this.productRepository.create(createProductDto);
     return this.productRepository.save(product);

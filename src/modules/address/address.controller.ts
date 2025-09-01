@@ -29,8 +29,9 @@ import {
 @Controller('address')
 export class AddressController {
   constructor(private readonly addressService: AddressService) {}
-
+ 
   @ApiAddAddress()
+  @Roles(USER_ROLE.USER)
   @Post('/add')
   addAddress(@Body() data: CreateAddressDto, @GetUser('id') userId: string) {
     return this.addressService.addAddress(data, userId);

@@ -62,7 +62,7 @@ export class Product extends BaseEntity {
   @Column({ type: 'simple-array', nullable: true })
   tags: string[];
 
-  @Column({ nullable: true })
+  @Column({ nullable: true, type: 'decimal' })
   weight: number;
 
   @Column({ type: 'varchar', length: 10, nullable: true })
