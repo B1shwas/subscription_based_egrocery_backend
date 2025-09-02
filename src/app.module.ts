@@ -24,6 +24,7 @@ import { CategoryModule } from './modules/category/category.module';
 import { ProductModule } from './modules/product/product.module';
 import { CartModule } from './modules/cart/cart.module';
 import { OrderModule } from './modules/order/order.module';
+import { SubscriptionModule } from './modules/subscription/subscription.module';
 
 @Module({
   imports: [
@@ -45,6 +46,7 @@ import { OrderModule } from './modules/order/order.module';
     ProductModule,
     CartModule,
     OrderModule,
+    SubscriptionModule,
   ],
   providers: [
     {
