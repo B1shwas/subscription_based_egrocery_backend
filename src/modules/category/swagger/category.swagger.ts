@@ -9,7 +9,6 @@ import {
   ApiOk,
   ApiUnauthorized,
   ApiForbidden,
-  ApiNoContent,
 } from 'src/documentation/swagger.helper';
 import { CreateCategoryDto, UpdateCategoryDto } from '../dtos/category.dto';
 
@@ -128,6 +127,22 @@ export function ApiUploadCategoryImage() {
     }),
     ApiOk('Category image uploaded successfully'),
     ApiBadRequestError('No file uploaded or invalid file'),
+    ApiNotFoundError('Category not found'),
+    ApiUnauthorized(),
+    ApiForbidden('Admin role required'),
+    ApiInternalServerError(),
+  );
+}
+
+export function ApiRemoveCategoryImage() {
+  return applyDecorators(
+    ApiOperation({ summary: 'Remove category image' }),
+    ApiParam({
+      name: 'id',
+      description: 'The ID of the category',
+      example: 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11',
+    }),
+    ApiOk('Category image removed successfully'),
     ApiNotFoundError('Category not found'),
     ApiUnauthorized(),
     ApiForbidden('Admin role required'),

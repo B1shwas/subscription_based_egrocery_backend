@@ -48,34 +48,8 @@ export class Product extends BaseEntity {
   @Column({ default: false })
   isFeatured: boolean;
 
-  @Column({ type: 'simple-json', nullable: true })
-  nutritionalInfo: {
-    calories?: number;
-    protein?: number;
-    fat?: number;
-    carbohydrates?: number;
-    fiber?: number;
-    sugar?: number;
-    sodium?: number;
-  };
-
   @Column({ type: 'simple-array', nullable: true })
   tags: string[];
-
-  @Column({ nullable: true })
-  weight: number;
-
-  @Column({ type: 'varchar', length: 10, nullable: true })
-  weightUnit: string;
-
-  @Column({ nullable: true })
-  minimumOrderQuantity: number;
-
-  @Column({ type: 'varchar', length: 50, nullable: true })
-  sku: string;
-
-  @Column({ type: 'varchar', length: 50, nullable: true })
-  barcode: string;
 
   @Column({ default: 0 })
   averageRating: number;

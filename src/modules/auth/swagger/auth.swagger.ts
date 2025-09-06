@@ -4,6 +4,7 @@ import {
   ApiInternalServerError,
   ApiOk,
   ApiUnauthorized,
+  ApiNotFoundError,
 } from 'src/documentation/swagger.helper';
 
 export function ApiLogin() {
@@ -12,5 +13,14 @@ export function ApiLogin() {
     ApiOk('Login successful'),
     ApiUnauthorized('Invalid credentials'),
     ApiInternalServerError('Failed to generate JWT token'),
+  );
+}
+
+export function ApiGetCurrentUser() {
+  return applyDecorators(
+    ApiOperation({ summary: 'Get current authenticated user information' }),
+    ApiOk('User information retrieved successfully'),
+    ApiUnauthorized('Invalid or missing token'),
+    ApiNotFoundError('User not found'),
   );
 }

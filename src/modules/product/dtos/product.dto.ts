@@ -5,7 +5,6 @@ import {
   IsEnum,
   IsNotEmpty,
   IsNumber,
-  IsObject,
   IsOptional,
   IsPositive,
   IsString,
@@ -16,64 +15,6 @@ import {
 } from 'class-validator';
 import { PRODUCT_UNIT } from '../entities/product.entity';
 import { Type } from 'class-transformer';
-
-export class NutritionalInfoDto {
-  @ApiPropertyOptional({
-    description: 'Calories per serving',
-    example: 120,
-  })
-  @IsNumber()
-  @IsOptional()
-  calories?: number;
-
-  @ApiPropertyOptional({
-    description: 'Protein content in grams',
-    example: 5,
-  })
-  @IsNumber()
-  @IsOptional()
-  protein?: number;
-
-  @ApiPropertyOptional({
-    description: 'Fat content in grams',
-    example: 2.5,
-  })
-  @IsNumber()
-  @IsOptional()
-  fat?: number;
-
-  @ApiPropertyOptional({
-    description: 'Carbohydrates content in grams',
-    example: 22,
-  })
-  @IsNumber()
-  @IsOptional()
-  carbohydrates?: number;
-
-  @ApiPropertyOptional({
-    description: 'Fiber content in grams',
-    example: 3,
-  })
-  @IsNumber()
-  @IsOptional()
-  fiber?: number;
-
-  @ApiPropertyOptional({
-    description: 'Sugar content in grams',
-    example: 12,
-  })
-  @IsNumber()
-  @IsOptional()
-  sugar?: number;
-
-  @ApiPropertyOptional({
-    description: 'Sodium content in milligrams',
-    example: 50,
-  })
-  @IsNumber()
-  @IsOptional()
-  sodium?: number;
-}
 
 export class CreateProductDto {
   @ApiProperty({
@@ -183,14 +124,6 @@ export class CreateProductDto {
   isFeatured?: boolean;
 
   @ApiPropertyOptional({
-    description: 'Nutritional information for the product',
-    type: NutritionalInfoDto,
-  })
-  @IsObject()
-  @IsOptional()
-  nutritionalInfo?: NutritionalInfoDto;
-
-  @ApiPropertyOptional({
     description: 'Tags for the product',
     example: ['organic', 'fruit', 'fresh'],
     type: [String],
@@ -199,53 +132,6 @@ export class CreateProductDto {
   @IsString({ each: true })
   @IsOptional()
   tags?: string[];
-
-  @ApiPropertyOptional({
-    description: 'Weight of the product',
-    example: 0.2,
-  })
-  @IsNumber()
-  @IsPositive()
-  @IsOptional()
-  @Type(() => Number)
-  weight?: number;
-
-  @ApiPropertyOptional({
-    description: 'Unit of weight',
-    example: 'kg',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(10)
-  weightUnit?: string;
-
-  @ApiPropertyOptional({
-    description: 'Minimum quantity that can be ordered',
-    example: 2,
-  })
-  @IsNumber()
-  @IsPositive()
-  @IsOptional()
-  @Type(() => Number)
-  minimumOrderQuantity?: number;
-
-  @ApiPropertyOptional({
-    description: 'Stock Keeping Unit (SKU) code',
-    example: 'APL-ORG-001',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(50)
-  sku?: string;
-
-  @ApiPropertyOptional({
-    description: 'Barcode (UPC, EAN, etc.)',
-    example: '123456789012',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(50)
-  barcode?: string;
 
   @ApiProperty({
     description: 'Category ID of the product',
@@ -365,14 +251,6 @@ export class UpdateProductDto {
   isFeatured?: boolean;
 
   @ApiPropertyOptional({
-    description: 'Nutritional information for the product',
-    type: NutritionalInfoDto,
-  })
-  @IsObject()
-  @IsOptional()
-  nutritionalInfo?: NutritionalInfoDto;
-
-  @ApiPropertyOptional({
     description: 'Tags for the product',
     example: ['organic', 'fruit', 'fresh', 'premium'],
     type: [String],
@@ -381,53 +259,6 @@ export class UpdateProductDto {
   @IsString({ each: true })
   @IsOptional()
   tags?: string[];
-
-  @ApiPropertyOptional({
-    description: 'Weight of the product',
-    example: 0.25,
-  })
-  @IsNumber()
-  @IsPositive()
-  @IsOptional()
-  @Type(() => Number)
-  weight?: number;
-
-  @ApiPropertyOptional({
-    description: 'Unit of weight',
-    example: 'kg',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(10)
-  weightUnit?: string;
-
-  @ApiPropertyOptional({
-    description: 'Minimum quantity that can be ordered',
-    example: 3,
-  })
-  @IsNumber()
-  @IsPositive()
-  @IsOptional()
-  @Type(() => Number)
-  minimumOrderQuantity?: number;
-
-  @ApiPropertyOptional({
-    description: 'Stock Keeping Unit (SKU) code',
-    example: 'APL-ORG-PREM-001',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(50)
-  sku?: string;
-
-  @ApiPropertyOptional({
-    description: 'Barcode (UPC, EAN, etc.)',
-    example: '123456789013',
-  })
-  @IsString()
-  @IsOptional()
-  @MaxLength(50)
-  barcode?: string;
 
   @ApiPropertyOptional({
     description: 'Category ID of the product',

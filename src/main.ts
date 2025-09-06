@@ -8,6 +8,14 @@ import { join } from 'path';
 async function server() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
+  // Enable CORS for localhost:3001 (Next.js frontend)
+  app.enableCors({
+    origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
+    credentials: true,
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,

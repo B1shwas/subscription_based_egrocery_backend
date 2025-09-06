@@ -26,6 +26,7 @@ import {
   ApiGetSubcategories,
   ApiUpdateCategory,
   ApiUploadCategoryImage,
+  ApiRemoveCategoryImage,
 } from './swagger/category.swagger';
 import { Public } from 'src/common/decorators/public.decorator';
 
@@ -103,5 +104,12 @@ export class CategoryController {
     const imageUrl = `/uploads/category-images/${file.filename}`;
 
     return this.categoryService.update(id, { imageUrl });
+  }
+
+  @ApiRemoveCategoryImage()
+  @Delete(':id/image')
+  @Roles(USER_ROLE.ADMIN)
+  async removeImage(@Param('id') id: string) {
+    return this.categoryService.removeImage(id);
   }
 }

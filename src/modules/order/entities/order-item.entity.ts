@@ -36,9 +36,6 @@ export class OrderItem extends BaseEntity {
   @Column({ type: 'enum', enum: PRODUCT_UNIT, default: PRODUCT_UNIT.PIECE })
   productUnit: PRODUCT_UNIT;
 
-  @Column({ length: 50, nullable: true })
-  productSku?: string;
-
   @Column({ nullable: true })
   categoryId?: string;
 

@@ -7,6 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Category } from './entities/category.entity';
 import { CreateCategoryDto, UpdateCategoryDto } from './dtos/category.dto';
+import { deleteFile } from 'src/common/utils/file.util';
 
 @Injectable()
 export class CategoryService {
@@ -113,6 +114,15 @@ export class CategoryService {
       }
     }
 
+    // If updating imageUrl and there's an existing image, delete the old one
+    if (
+      updateCategoryDto.imageUrl &&
+      category.imageUrl &&
+      updateCategoryDto.imageUrl !== category.imageUrl
+    ) {
+      await deleteFile(category.imageUrl);
+    }
+
     // Update the category
     Object.assign(category, updateCategoryDto);
     return this.categoryRepository.save(category);
@@ -126,6 +136,11 @@ export class CategoryService {
       throw new ConflictException(
         `Cannot delete category with ID ${id} because it has associated products`,
       );
+    }
+
+    // Delete the associated image file if it exists
+    if (category.imageUrl) {
+      await deleteFile(category.imageUrl);
     }
 
     await this.categoryRepository.remove(category);
@@ -143,5 +158,19 @@ export class CategoryService {
       where: { parentId: null as any },
       order: { name: 'ASC' },
     });
+  }
+
+  async removeImage(id: string): Promise<Category> {
+    const category = await this.findOne(id);
+
+    if (!category.imageUrl) {
+      return category;
+    }
+
+    // Delete the image file
+    await deleteFile(category.imageUrl);
+
+    // Update the category to remove the imageUrl
+    return this.update(id, { imageUrl: undefined });
   }
 }

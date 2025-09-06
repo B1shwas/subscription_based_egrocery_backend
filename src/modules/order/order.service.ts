@@ -74,7 +74,6 @@ export class OrderService {
         productImage: product.thumbnailUrl || product.imageUrls?.[0],
         productImages: product.imageUrls,
         productUnit: product.unit,
-        productSku: product.sku,
         categoryId: product.categoryId,
         categoryName: product.category?.name,
         originalPrice: product.price,

@@ -134,7 +134,7 @@ export class ProductController {
     };
 
     // Set the first uploaded image as thumbnail if requested
-    if (isThumbnail && !product.thumbnailUrl) {
+    if (isThumbnail) {
       updateData.thumbnailUrl = imageUrls[0];
     }
 

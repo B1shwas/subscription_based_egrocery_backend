@@ -76,4 +76,27 @@ export class AuthService {
 
     return { accessToken };
   }
+
+  async getCurrentUser(userId: string): Promise<Omit<User, 'password'>> {
+    const user = await this.userRepo.findOne({
+      where: { id: userId },
+      relations: ['profile', 'addresses'],
+      select: [
+        'id',
+        'firstName',
+        'lastName',
+        'username',
+        'email',
+        'role',
+        'createdAt',
+        'updatedAt',
+      ],
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
+    return user;
+  }
 }
